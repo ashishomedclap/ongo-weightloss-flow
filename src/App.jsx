@@ -8,13 +8,15 @@ import JoinFridaysFlow from './projects/join-fridays/JoinFridaysFlow';
 import JoinEdenFlow from './projects/join-eden/JoinEdenFlow';
 import ScienceAndCoFlow from './projects/science-and-co/ScienceAndCoFlow';
 import RxSaludableFlow from './projects/rx-saludable/RxSaludableFlow';
+import ProductComparisonPage from './projects/comparisons/ProductComparisonPage';
+import PricingComparisonPage from './projects/comparisons/PricingComparisonPage';
 import { Layers } from 'lucide-react';
 
 const getInitialProject = () => {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const p = params.get('project');
-    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'join-eden' || p === 'eden' || p === 'science-and-co' || p === 'science' || p === 'rx-saludable' || p === 'rxsaludable' || p === 'welcome' || p === 'start') {
+    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'join-eden' || p === 'eden' || p === 'science-and-co' || p === 'science' || p === 'rx-saludable' || p === 'rxsaludable' || p === 'compare-products' || p === 'compare-pricing' || p === 'welcome' || p === 'start') {
       if (p === 'competitor') return 'join-mochi';
       if (p === 'eden') return 'join-eden';
       if (p === 'science') return 'science-and-co';
@@ -131,6 +133,10 @@ export default function App() {
               <option value="science-and-co">🔵 4. Science &amp; Co (11 Steps)</option>
               <option value="rx-saludable">💚 5. RxSaludable (17 Steps)</option>
             </optgroup>
+            <optgroup label="Benchmark Comparisons">
+              <option value="compare-products">💊 Product Comparison</option>
+              <option value="compare-pricing">💲 Pricing Comparison</option>
+            </optgroup>
           </select>
         </div>
       </header>
@@ -170,6 +176,20 @@ export default function App() {
 
       {project === 'rx-saludable' && (
         <RxSaludableFlow onBackToWelcome={() => setProject('welcome')} />
+      )}
+
+      {project === 'compare-products' && (
+        <ProductComparisonPage
+          onBackToWelcome={() => setProject('welcome')}
+          onLaunchFlow={(p) => setProject(p)}
+        />
+      )}
+
+      {project === 'compare-pricing' && (
+        <PricingComparisonPage
+          onBackToWelcome={() => setProject('welcome')}
+          onLaunchFlow={(p) => setProject(p)}
+        />
       )}
     </div>
   );

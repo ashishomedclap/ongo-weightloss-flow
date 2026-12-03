@@ -249,6 +249,40 @@ export default function StartScreen({ onSelectProject }) {
             >
               ⚖️ Competitors (5)
             </button>
+            <button
+              type="button"
+              onClick={() => onSelectProject('compare-products')}
+              style={{
+                padding: '7px 18px',
+                borderRadius: '999px',
+                fontSize: '13px',
+                fontWeight: 700,
+                border: '1px solid #C7D2FE',
+                cursor: 'pointer',
+                background: '#EEF2FF',
+                color: '#3730A3',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              💊 Compare Products
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectProject('compare-pricing')}
+              style={{
+                padding: '7px 18px',
+                borderRadius: '999px',
+                fontSize: '13px',
+                fontWeight: 700,
+                border: '1px solid #A7F3D0',
+                cursor: 'pointer',
+                background: '#ECFDF5',
+                color: '#065F46',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              💲 Compare Pricing
+            </button>
           </div>
         </header>
 
