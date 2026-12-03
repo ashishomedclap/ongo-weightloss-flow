@@ -6,15 +6,19 @@ import OngoFlowV3 from './projects/ongo-v3/OngoFlow';
 import MochiFlow from './projects/join-mochi/CompetitorFlow';
 import JoinFridaysFlow from './projects/join-fridays/JoinFridaysFlow';
 import JoinEdenFlow from './projects/join-eden/JoinEdenFlow';
+import ScienceAndCoFlow from './projects/science-and-co/ScienceAndCoFlow';
+import RxSaludableFlow from './projects/rx-saludable/RxSaludableFlow';
 import { Layers } from 'lucide-react';
 
 const getInitialProject = () => {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const p = params.get('project');
-    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'join-eden' || p === 'eden' || p === 'welcome' || p === 'start') {
+    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'join-eden' || p === 'eden' || p === 'science-and-co' || p === 'science' || p === 'rx-saludable' || p === 'rxsaludable' || p === 'welcome' || p === 'start') {
       if (p === 'competitor') return 'join-mochi';
       if (p === 'eden') return 'join-eden';
+      if (p === 'science') return 'science-and-co';
+      if (p === 'rxsaludable') return 'rx-saludable';
       if (p === 'ongo-v1') return 'ongo';
       if (p === 'v2') return 'ongo-v2';
       if (p === 'v3') return 'ongo-v3';
@@ -124,6 +128,8 @@ export default function App() {
               <option value="join-fridays">🟠 1. Join Fridays (10 Screens)</option>
               <option value="join-mochi">🟣 2. Join Mochi (29 Frames)</option>
               <option value="join-eden">🖤 3. Eden Health (25 Steps)</option>
+              <option value="science-and-co">🔵 4. Science &amp; Co (11 Steps)</option>
+              <option value="rx-saludable">💚 5. RxSaludable (17 Steps)</option>
             </optgroup>
           </select>
         </div>
@@ -156,6 +162,14 @@ export default function App() {
 
       {project === 'join-eden' && (
         <JoinEdenFlow onBackToWelcome={() => setProject('welcome')} />
+      )}
+
+      {project === 'science-and-co' && (
+        <ScienceAndCoFlow onBackToWelcome={() => setProject('welcome')} />
+      )}
+
+      {project === 'rx-saludable' && (
+        <RxSaludableFlow onBackToWelcome={() => setProject('welcome')} />
       )}
     </div>
   );

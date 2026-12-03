@@ -4,6 +4,8 @@ import OngoClockIcon from '../components/common/OngoClockIcon';
 import MochiLogo from './join-mochi/MochiLogo';
 import edenTileLogo from '../assets/eden/eden-logo.png';
 import { EdenLogo } from './join-eden/EdenHeader';
+import { ScienceLogo } from './science-and-co/ScienceHeader';
+import { RxSaludableLogo } from './rx-saludable/RxSaludableHeader';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -84,6 +86,26 @@ export default function StartScreen({ onSelectProject }) {
     onSelectProject('join-eden');
   };
 
+  const handleLaunchScienceFrame = (frameNum) => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('project', 'science-and-co');
+      params.set('frame', String(frameNum));
+      window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    }
+    onSelectProject('science-and-co');
+  };
+
+  const handleLaunchRxSaludableFrame = (frameNum) => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('project', 'rx-saludable');
+      params.set('frame', String(frameNum));
+      window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    }
+    onSelectProject('rx-saludable');
+  };
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -161,11 +183,11 @@ export default function StartScreen({ onSelectProject }) {
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Ongo & Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>6 Full Flows</div>
-              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1–V3 & 3 Competitors</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>8 Full Flows</div>
+              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1–V3 & 5 Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>119 Screens</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>147 Screens</div>
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Interactive Coverage</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
@@ -191,7 +213,7 @@ export default function StartScreen({ onSelectProject }) {
                 transition: 'all 0.15s ease'
               }}
             >
-              All Projects (6)
+              All Projects (8)
             </button>
             <button
               type="button"
@@ -225,7 +247,7 @@ export default function StartScreen({ onSelectProject }) {
                 transition: 'all 0.15s ease'
               }}
             >
-              ⚖️ Competitors (3)
+              ⚖️ Competitors (5)
             </button>
           </div>
         </header>
@@ -1079,7 +1101,7 @@ export default function StartScreen({ onSelectProject }) {
                       borderRadius: '8px',
                       letterSpacing: '0.04em'
                     }}>
-                      3 BENCHMARKS AVAILABLE
+                      5 BENCHMARKS AVAILABLE
                     </span>
                   </div>
                   <p style={{ fontSize: '13.5px', color: '#6B7280', margin: '2px 0 0' }}>
@@ -1089,490 +1111,316 @@ export default function StartScreen({ onSelectProject }) {
               </div>
 
               <div style={{ fontSize: '12.5px', color: '#4B5563', fontWeight: 600 }}>
-                1. Join Fridays &bull; 2. Join Mochi &bull; 3. Eden Health
+                1. Join Fridays &bull; 2. Join Mochi &bull; 3. Eden Health &bull; 4. Science &amp; Co &bull; 5. RxSaludable
               </div>
             </div>
 
-            {/* Competitors 2-Column Grid */}
+            {/* Competitors Unified Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
-              
-              {/* ============================================== */}
-              {/* COMPETITOR 1: JOIN FRIDAYS                     */}
-              {/* ============================================== */}
-              <div style={{
-                background: '#FFFFFF',
-                borderRadius: '24px',
-                border: '1px solid #E2E8F0',
-                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
-                padding: '32px 28px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                position: 'relative',
-                overflow: 'hidden',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 16px 36px rgba(255, 94, 54, 0.12)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(15, 23, 42, 0.05)';
-              }}
-              >
-                
-                {/* Competitor Order Badge */}
-                <div style={{
-                  position: 'absolute',
-                  top: '18px',
-                  right: '18px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  background: '#FFF1EE',
-                  color: '#FF5E36',
-                  padding: '4px 10px',
-                  borderRadius: '12px',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  letterSpacing: '0.04em'
-                }}>
-                  <span>COMPETITOR 1</span>
-                </div>
+              {[
+                {
+                  id: 'join-fridays',
+                  badge: 'COMPETITOR 1',
+                  status: '10 Screens (Complete)',
+                  countPill: '10 Screens',
+                  title: 'Join Fridays',
+                  url: 'joinfridays.com/onboarding',
+                  description: 'Rapid 10-screen clinical onboarding flow focusing on multi-month membership bundles ($99/mo to $249/3mo), provider video matchmaking, and fast GLP-1 checkout.',
+                  accentGradient: 'linear-gradient(90deg, #363F33, #FF5E36)',
+                  badgeBg: '#FFF1EE',
+                  badgeColor: '#FF5E36',
+                  badgeBorder: '#FFD5CB',
+                  primaryColor: '#363F33',
+                  logoNode: (
+                    <div style={{ height: '50px', padding: '0 16px', borderRadius: '14px', background: '#F4F7F2', border: '1px solid #D3DECE', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <img src={fridaysLogoImg} alt="Join Fridays" style={{ height: '24px', width: 'auto', objectFit: 'contain' }} />
+                    </div>
+                  ),
+                  highlights: [
+                    'Multi-Month Packages ($99/mo–$249/3mo)',
+                    'Provider Video Match & Weight/BMI Graph',
+                    '1-Click Autofill Demo Included'
+                  ],
+                  jumps: [
+                    { label: 'Step 1 (Support)', onClick: () => handleLaunchFridaysFrame(1) },
+                    { label: 'Step 7 (Provider)', onClick: () => handleLaunchFridaysFrame(7) },
+                    { label: 'Step 9 (Pricing)', onClick: () => handleLaunchFridaysFrame(9) },
+                    { label: 'Step 10 (Checkout)', onClick: () => handleLaunchFridaysFrame(10) }
+                  ],
+                  cta: 'Launch Join Fridays Flow'
+                },
+                {
+                  id: 'join-mochi',
+                  badge: 'COMPETITOR 2',
+                  status: '29 Frames (Complete)',
+                  countPill: '29 Frames',
+                  title: 'Join Mochi',
+                  url: 'app.joinmochi.com/eligibility',
+                  description: 'Exact 1:1 replica of Join Mochi’s 29-frame clinical eligibility survey with introductory offer modal, 6-month weight projection curve, Trustpilot proof, and insurance upload.',
+                  accentGradient: 'linear-gradient(90deg, #000045, #4F46E5)',
+                  badgeBg: '#EAEAF2',
+                  badgeColor: '#000045',
+                  badgeBorder: '#D4D4EA',
+                  primaryColor: '#000045',
+                  logoNode: (
+                    <div style={{ height: '50px', padding: '0 18px', borderRadius: '14px', background: '#000045', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <MochiLogo width={60} height={28} color="#FFFFFF" />
+                    </div>
+                  ),
+                  highlights: [
+                    '6-Month Weight Loss Projection Curve',
+                    'Trustpilot 4.5/5 Proof & Insurance Card Upload',
+                    'Subscription ($79/mo) + Medication Plan Tiers'
+                  ],
+                  jumps: [
+                    { label: 'Frame 1 (Offer)', onClick: () => handleLaunchMochiFrame('frame-1') },
+                    { label: 'Frame 13 (Projection)', onClick: () => handleLaunchMochiFrame('frame-13') },
+                    { label: 'Frame 26 (Account)', onClick: () => handleLaunchMochiFrame('frame-26') },
+                    { label: 'Frame 28 (Plans)', onClick: () => handleLaunchMochiFrame('frame-28') }
+                  ],
+                  cta: 'Launch Join Mochi Flow'
+                },
+                {
+                  id: 'join-eden',
+                  badge: 'COMPETITOR 3',
+                  status: '25 Steps (Complete)',
+                  countPill: '25 Steps',
+                  title: 'Eden Health',
+                  url: 'app.eden.health/intake/weightloss-v2',
+                  description: '25-step Teleform GLP-1 funnel featuring standard vs. microdose selection, live BMI ring gauge, conditional clinical consents, and transparent $99/$129 checkout.',
+                  accentGradient: 'linear-gradient(90deg, #1D1D1F, #52525B)',
+                  badgeBg: '#F4F4F5',
+                  badgeColor: '#1D1D1F',
+                  badgeBorder: '#E4E4E7',
+                  primaryColor: '#1D1D1F',
+                  logoNode: (
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                      <img src={edenTileLogo} alt="Eden Health" style={{ width: '50px', height: '50px', borderRadius: '14px', objectFit: 'cover', boxShadow: '0 4px 12px rgba(4, 57, 39, 0.16)' }} />
+                      <div style={{ height: '50px', padding: '0 14px', borderRadius: '14px', background: '#FAF9F6', border: '1px solid #E5E7EB', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <EdenLogo height={24} />
+                      </div>
+                    </div>
+                  ),
+                  highlights: [
+                    'Live BMI Ring Gauge & Off-Label BMI Consent',
+                    'Conditional Dose-Reduction Gate & Pharmacy Badges',
+                    '$99 Semaglutide / $129 Tirzepatide + 10% Warranty'
+                  ],
+                  jumps: [
+                    { label: 'Step 1 (Goals)', onClick: () => handleLaunchEdenFrame(1) },
+                    { label: 'Step 3 (BMI)', onClick: () => handleLaunchEdenFrame(3) },
+                    { label: 'Step 23 (Summary)', onClick: () => handleLaunchEdenFrame(23) },
+                    { label: 'Step 25 (Checkout)', onClick: () => handleLaunchEdenFrame(25) }
+                  ],
+                  cta: 'Launch Eden Health Flow'
+                },
+                {
+                  id: 'science-and-co',
+                  badge: 'COMPETITOR 4',
+                  status: '11 Steps (Complete)',
+                  countPill: '11 Steps',
+                  title: 'Science & Co',
+                  url: 'intake.science.co/glp1-dosage/goal',
+                  description: '11-step Next.js GLP-1 dosage intake funnel with clean #f4fafa clinical canvas, electric blue #0362fe accents, and Satoshi / Inter typography.',
+                  accentGradient: 'linear-gradient(90deg, #0362fe, #2A9D8F)',
+                  badgeBg: '#EFF6FF',
+                  badgeColor: '#0362fe',
+                  badgeBorder: '#BFDBFE',
+                  primaryColor: '#0362fe',
+                  logoNode: (
+                    <div style={{ height: '50px', padding: '0 16px', borderRadius: '14px', background: '#f4fafa', border: '1px solid #d6e7ea', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <ScienceLogo height={26} />
+                    </div>
+                  ),
+                  highlights: [
+                    'Live BMI Eligibility + Accordion Medical Screening',
+                    'Tirzepatide / Semaglutide 1–6 Month Plan Selector',
+                    'Summary-Top Checkout (Card, Klarna, Affirm)'
+                  ],
+                  jumps: [
+                    { label: 'Step 1 (Goal)', onClick: () => handleLaunchScienceFrame(1) },
+                    { label: 'Step 2 (BMI)', onClick: () => handleLaunchScienceFrame(2) },
+                    { label: 'Step 9 (Plan)', onClick: () => handleLaunchScienceFrame(9) },
+                    { label: 'Step 11 (Checkout)', onClick: () => handleLaunchScienceFrame(11) }
+                  ],
+                  cta: 'Launch Science & Co Flow'
+                },
+                {
+                  id: 'rx-saludable',
+                  badge: 'COMPETITOR 5',
+                  status: '17 Steps (Complete)',
+                  countPill: '17 Steps',
+                  title: 'RxSaludable',
+                  url: 'start.rxsaludable.com/start-online-visit/glp-offer',
+                  description: 'Bilingual English/Español GLP-1 intake funnel featuring Dr. Ozita trust badge, member testimonials, $80 OFF promo countdown, and $0-due-today checkout.',
+                  accentGradient: 'linear-gradient(90deg, #17974c, #3B8E6D)',
+                  badgeBg: '#ECFDF5',
+                  badgeColor: '#17974c',
+                  badgeBorder: '#A7F3D0',
+                  primaryColor: '#17974c',
+                  logoNode: (
+                    <div style={{ height: '50px', padding: '0 16px', borderRadius: '14px', background: '#FFFFFF', border: '1px solid #E5E7EB', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <RxSaludableLogo height={24} />
+                    </div>
+                  ),
+                  highlights: [
+                    'Bilingual Provider Header & Testimonials',
+                    '$80 OFF Offer + 4-Tier Plan Selector',
+                    '$0 Due Today Mint Summary Checkout'
+                  ],
+                  jumps: [
+                    { label: 'Step 1 (Goal)', onClick: () => handleLaunchRxSaludableFrame(1) },
+                    { label: 'Step 11 (Reviews)', onClick: () => handleLaunchRxSaludableFrame(11) },
+                    { label: 'Step 15 (Plans)', onClick: () => handleLaunchRxSaludableFrame(15) },
+                    { label: 'Step 17 (Checkout)', onClick: () => handleLaunchRxSaludableFrame(17) }
+                  ],
+                  cta: 'Launch RxSaludable Flow'
+                }
+              ].map((card) => (
+                <div
+                  key={card.id}
+                  style={{
+                    background: '#FFFFFF',
+                    borderRadius: '22px',
+                    border: '1px solid #E5E7EB',
+                    padding: '28px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxShadow: '0 6px 24px rgba(0, 0, 0, 0.04)',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: '5px',
+                      background: card.accentGradient
+                    }}
+                  />
 
-                <div>
-                  
-                  {/* Fridays Logo Container */}
-                  <div style={{
-                    height: '52px',
-                    padding: '0 16px',
-                    borderRadius: '14px',
-                    background: '#F4F7F2',
-                    border: '1px solid #D3DECE',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '20px'
-                  }}>
-                    <img
-                      src={fridaysLogoImg}
-                      alt="Join Fridays"
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+                      <div
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          background: card.badgeBg,
+                          color: card.badgeColor,
+                          fontSize: '11.5px',
+                          fontWeight: 800,
+                          padding: '4px 10px',
+                          borderRadius: '8px',
+                          border: `1px solid ${card.badgeBorder}`
+                        }}
+                      >
+                        {card.badge}
+                      </div>
+                      <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#6B7280' }}>
+                        {card.status}
+                      </span>
+                    </div>
+
+                    <div style={{ marginBottom: '16px' }}>{card.logoNode}</div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                      <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#111827', margin: 0 }}>
+                        {card.title}
+                      </h3>
+                      <span
+                        style={{
+                          fontSize: '11.5px',
+                          background: card.primaryColor,
+                          color: '#FFFFFF',
+                          padding: '2px 8px',
+                          borderRadius: '6px',
+                          fontWeight: 700
+                        }}
+                      >
+                        {card.countPill}
+                      </span>
+                    </div>
+                    <p style={{ fontSize: '13px', color: '#6B7280', margin: '0 0 12px', fontWeight: 600 }}>
+                      {card.url}
+                    </p>
+
+                    <p style={{ fontSize: '14px', color: '#4B5563', lineHeight: 1.55, margin: '0 0 16px' }}>
+                      {card.description}
+                    </p>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px' }}>
+                      {card.highlights.map((h) => (
+                        <div key={h} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
+                          <Check size={15} color={card.primaryColor} />
+                          <span>{h}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div
                       style={{
-                        height: '24px',
-                        width: 'auto',
-                        objectFit: 'contain'
+                        background: '#F9FAFB',
+                        border: '1px solid #E5E7EB',
+                        borderRadius: '10px',
+                        padding: '10px 12px',
+                        fontSize: '12px',
+                        color: '#6B7280',
+                        marginBottom: '18px',
+                        lineHeight: 1.6
                       }}
-                    />
+                    >
+                      <span style={{ fontWeight: 600, marginRight: '8px' }}>Quick jump:</span>
+                      {card.jumps.map((j, idx) => (
+                        <span
+                          key={j.label}
+                          onClick={j.onClick}
+                          style={{
+                            color: card.primaryColor,
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            textDecoration: 'underline',
+                            marginRight: idx < card.jumps.length - 1 ? '10px' : 0
+                          }}
+                        >
+                          {j.label}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Title & Tag */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#282F26', margin: 0 }}>
-                      Join Fridays Flow
-                    </h3>
-                    <span style={{ fontSize: '11.5px', background: '#363F33', color: '#FFF', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
-                      10 Screens
-                    </span>
-                  </div>
-
-                  <p style={{ fontSize: '14.5px', color: '#4B5563', lineHeight: 1.5, margin: '0 0 18px' }}>
-                    Exact 10-screen clinical onboarding flow for Join Fridays. Focuses on rapid qualification, multi-month membership bundles ($99/mo to $249/3mo), video provider matchmaking, and fast GLP-1 checkout.
-                  </p>
-
-                  {/* Feature Tags */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginBottom: '22px' }}>
-                    <span style={{ fontSize: '11.5px', background: '#F4F7F2', color: '#363F33', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>10 Screens Total</span>
-                    <span style={{ fontSize: '11.5px', background: '#F4F7F2', color: '#363F33', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Multi-Month Packages</span>
-                    <span style={{ fontSize: '11.5px', background: '#F4F7F2', color: '#363F33', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Provider Video Match</span>
-                    <span style={{ fontSize: '11.5px', background: '#F4F7F2', color: '#363F33', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Weight & BMI Graph</span>
-                    <span style={{ fontSize: '11.5px', background: '#F4F7F2', color: '#363F33', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Autofill Demo</span>
-                  </div>
-
-                  {/* Direct Screen Links */}
-                  <div style={{
-                    background: '#FAFAFA',
-                    border: '1px solid #EEEEEE',
-                    borderRadius: '12px',
-                    padding: '10px 14px',
-                    marginBottom: '22px',
-                    fontSize: '12px'
-                  }}>
-                    <span style={{ color: '#6B7280', fontWeight: 600, marginRight: '8px' }}>Jump to Frame:</span>
-                    <span 
-                      onClick={() => handleLaunchFridaysFrame(1)} 
-                      style={{ color: '#363F33', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 1 (Support)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchFridaysFrame(7)} 
-                      style={{ color: '#363F33', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 7 (Provider)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchFridaysFrame(9)} 
-                      style={{ color: '#363F33', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 9 (Pricing)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchFridaysFrame(10)} 
-                      style={{ color: '#363F33', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
-                    >
-                      Frame 10 (Checkout)
-                    </span>
-                  </div>
-                </div>
-
-                {/* Fridays CTA Button */}
-                <button
-                  type="button"
-                  onClick={() => onSelectProject('join-fridays')}
-                  style={{
-                    width: '100%',
-                    background: '#363F33',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    height: '48px',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontWeight: 700,
-                    fontSize: '14.5px',
-                    cursor: 'pointer',
-                    transition: 'background 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#282F26'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#363F33'; }}
-                >
-                  <span>Launch Join Fridays Flow</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-
-              {/* ============================================== */}
-              {/* COMPETITOR 2: JOIN MOCHI                       */}
-              {/* ============================================== */}
-              <div style={{
-                background: '#FFFFFF',
-                borderRadius: '24px',
-                border: '1px solid #E2E8F0',
-                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
-                padding: '32px 28px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                position: 'relative',
-                overflow: 'hidden',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 69, 0.12)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(15, 23, 42, 0.05)';
-              }}
-              >
-                
-                {/* Competitor Order Badge */}
-                <div style={{
-                  position: 'absolute',
-                  top: '18px',
-                  right: '18px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  background: '#EAEAF2',
-                  color: '#000045',
-                  padding: '4px 10px',
-                  borderRadius: '12px',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  letterSpacing: '0.04em'
-                }}>
-                  <span>COMPETITOR 2</span>
-                </div>
-
-                <div>
-                  
-                  {/* Mochi Logo Container */}
-                  <div style={{
-                    height: '52px',
-                    padding: '0 18px',
-                    borderRadius: '14px',
-                    background: '#000045',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: '20px'
-                  }}>
-                    <MochiLogo width={62} height={30} color="#FFFFFF" />
-                  </div>
-
-                  {/* Title & Tag */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                    <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#000045', margin: 0 }}>
-                      Join Mochi Flow
-                    </h3>
-                    <span style={{ fontSize: '11.5px', background: '#000045', color: '#FFF', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
-                      29 Frames
-                    </span>
-                  </div>
-
-                  <p style={{ fontSize: '14.5px', color: '#4B5563', lineHeight: 1.5, margin: '0 0 18px' }}>
-                    Exact 1:1 replica of Join Mochi's clinical eligibility survey across 29 frames. Features introductory offer modal, weight loss projection curve, Trustpilot rating, insurance eligibility card upload, and subscription checkout.
-                  </p>
-
-                  {/* Feature Tags */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginBottom: '22px' }}>
-                    <span style={{ fontSize: '11.5px', background: '#F0F4FF', color: '#000045', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Frames 1–29 Complete</span>
-                    <span style={{ fontSize: '11.5px', background: '#F0F4FF', color: '#000045', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>6-Month Weight Projection</span>
-                    <span style={{ fontSize: '11.5px', background: '#F0F4FF', color: '#000045', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Trustpilot 4.5/5 Proof</span>
-                    <span style={{ fontSize: '11.5px', background: '#F0F4FF', color: '#000045', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Insurance Upload Check</span>
-                    <span style={{ fontSize: '11.5px', background: '#F0F4FF', color: '#000045', padding: '4px 10px', borderRadius: '10px', fontWeight: 600 }}>Account & Plan Selection</span>
-                  </div>
-
-                  {/* Direct Screen Links */}
-                  <div style={{
-                    background: '#FAFAFA',
-                    border: '1px solid #EEEEEE',
-                    borderRadius: '12px',
-                    padding: '10px 14px',
-                    marginBottom: '22px',
-                    fontSize: '12px'
-                  }}>
-                    <span style={{ color: '#6B7280', fontWeight: 600, marginRight: '8px' }}>Jump to Frame:</span>
-                    <span 
-                      onClick={() => handleLaunchMochiFrame('frame-1')} 
-                      style={{ color: '#000045', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 1 (Offer)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchMochiFrame('frame-13')} 
-                      style={{ color: '#000045', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 13 (Projection)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchMochiFrame('frame-26')} 
-                      style={{ color: '#000045', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Frame 26 (Account)
-                    </span>
-                    <span 
-                      onClick={() => handleLaunchMochiFrame('frame-28')} 
-                      style={{ color: '#000045', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
-                    >
-                      Frame 28 (Plans)
-                    </span>
-                  </div>
-                </div>
-
-                {/* Mochi CTA Button */}
-                <button
-                  type="button"
-                  onClick={() => onSelectProject('join-mochi')}
-                  style={{
-                    width: '100%',
-                    background: '#000045',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    height: '48px',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontWeight: 700,
-                    fontSize: '14.5px',
-                    cursor: 'pointer',
-                    transition: 'background 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#0a0a5c'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#000045'; }}
-                >
-                  <span>Launch Join Mochi Flow</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-
-              {/* ================================================= */}
-              {/* COMPETITOR 3: JOIN EDEN                           */}
-              {/* ================================================= */}
-              <div style={{
-                background: '#FFFFFF',
-                borderRadius: '22px',
-                border: '1px solid #E5E7EB',
-                padding: '28px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.04)',
-                position: 'relative',
-                overflow: 'hidden'
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: '5px',
-                  background: 'linear-gradient(90deg, #1D1D1F, #52525B)'
-                }} />
-
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
-                    <div style={{
-                      display: 'inline-flex',
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(card.id)}
+                    style={{
+                      width: '100%',
+                      background: card.primaryColor,
+                      color: '#FFFFFF',
+                      border: 'none',
+                      height: '48px',
+                      borderRadius: '12px',
+                      display: 'flex',
                       alignItems: 'center',
-                      gap: '6px',
-                      background: '#F4F4F5',
-                      color: '#1D1D1F',
-                      fontSize: '11.5px',
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: '8px',
-                      border: '1px solid #E4E4E7'
-                    }}>
-                      <span>COMPETITOR 3</span>
-                    </div>
-                    <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#6B7280' }}>
-                      25 Steps (Complete)
-                    </span>
-                  </div>
-
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                    <img
-                      src={edenTileLogo}
-                      alt="Eden Health"
-                      style={{
-                        width: '50px',
-                        height: '50px',
-                        borderRadius: '14px',
-                        objectFit: 'cover',
-                        boxShadow: '0 4px 12px rgba(4, 57, 39, 0.18)'
-                      }}
-                    />
-                    <div style={{
-                      height: '50px',
-                      padding: '0 14px',
-                      borderRadius: '14px',
-                      background: '#FAF9F6',
-                      border: '1px solid #E5E7EB',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
-                    }}>
-                      <EdenLogo height={24} />
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#111827', margin: 0 }}>
-                      Eden Health
-                    </h3>
-                    <span style={{ fontSize: '11.5px', background: '#1D1D1F', color: '#FFF', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
-                      25 Steps
-                    </span>
-                  </div>
-                  <p style={{ fontSize: '13px', color: '#6B7280', margin: '0 0 12px', fontWeight: 600 }}>
-                    app.eden.health/intake/weightloss-v2
-                  </p>
-
-                  <p style={{ fontSize: '14px', color: '#4B5563', lineHeight: 1.55, marginBottom: '16px' }}>
-                    25-step Teleform GLP-1 funnel featuring standard vs. microdose selection, live BMI ring gauge, conditional clinical consents, and transparent $99/$129 checkout.
-                  </p>
-
-                  {/* Highlights */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
-                      <Check size={15} color="#1D1D1F" />
-                      <span>Live BMI Ring Gauge &amp; Off-Label BMI Consent</span>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
-                      <Check size={15} color="#1D1D1F" />
-                      <span>Conditional Dose-Reduction Gate &amp; Pharmacy Badges</span>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
-                      <Check size={15} color="#1D1D1F" />
-                      <span>$99 Semaglutide / $129 Tirzepatide + 10% Warranty</span>
-                    </div>
-                  </div>
-
-                  {/* Direct Step Jumps */}
-                  <div style={{
-                    background: '#F9FAFB',
-                    borderRadius: '12px',
-                    padding: '10px 14px',
-                    marginBottom: '20px',
-                    fontSize: '12px',
-                    color: '#4B5563'
-                  }}>
-                    <span style={{ fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
-                      Direct Step Jumps:
-                    </span>
-                    <span
-                      onClick={() => handleLaunchEdenFrame(1)}
-                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Step 1 (Goals)
-                    </span>
-                    <span
-                      onClick={() => handleLaunchEdenFrame(3)}
-                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Step 3 (BMI)
-                    </span>
-                    <span
-                      onClick={() => handleLaunchEdenFrame(23)}
-                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
-                    >
-                      Step 23 (Summary)
-                    </span>
-                    <span
-                      onClick={() => handleLaunchEdenFrame(25)}
-                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
-                    >
-                      Step 25 (Checkout)
-                    </span>
-                  </div>
+                      justifyContent: 'center',
+                      gap: '8px',
+                      fontWeight: 700,
+                      fontSize: '14.5px',
+                      cursor: 'pointer',
+                      transition: 'opacity 0.15s ease'
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.9'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
+                  >
+                    <span>{card.cta}</span>
+                    <ArrowRight size={16} />
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectProject('join-eden')}
-                  style={{
-                    width: '100%',
-                    background: '#1D1D1F',
-                    color: '#FFFFFF',
-                    border: 'none',
-                    height: '48px',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontWeight: 700,
-                    fontSize: '14.5px',
-                    cursor: 'pointer',
-                    transition: 'background 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#3F3F46'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#1D1D1F'; }}
-                >
-                  <span>Launch Eden Health Flow</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-
+              ))}
             </div>
+
           </section>
         )}
 
@@ -1619,6 +1467,12 @@ export default function StartScreen({ onSelectProject }) {
                   <th style={{ padding: '12px 16px', color: '#1D1D1F', fontWeight: 800 }}>
                     🖤 3. Eden Health
                   </th>
+                  <th style={{ padding: '12px 16px', color: '#0362fe', fontWeight: 800 }}>
+                    🔵 4. Science &amp; Co
+                  </th>
+                  <th style={{ padding: '12px 16px', color: '#17974c', fontWeight: 800 }}>
+                    💚 5. RxSaludable
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -1631,6 +1485,8 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>10 Structured Screens</td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>29 Single-question Frames</td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>25 Teleform Steps</td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>11 Next.js Intake Steps</td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>17 Bilingual Steps</td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1646,6 +1502,12 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Single-question Teleform + live BMI ring gauge + conditional consent gates
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Grouped accordion conditions + instant BMI eligibility + dosage start preference
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Behavioral motivation quiz + bilingual provider trust + $80 OFF promo funnel
                   </td>
                 </tr>
 
@@ -1663,6 +1525,12 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Animated care-review progress screen with physician portrait
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    State-licensed clinician matching disclosed at contact &amp; summary
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Persistent Dr. Ozita avatar badge (&ldquo;Se habla espa&ntilde;ol&rdquo;) + 5 member reviews
+                  </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1678,6 +1546,12 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     All-in Semaglutide ($99/mo) &amp; Tirzepatide ($129/mo) + 10% weight-loss warranty
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Tirzepatide ($109–$129/mo) &amp; Semaglutide ($79–$99/mo) with same-price dosing
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    $80 OFF first shipment + 1–12 mo tiers ($99–$152/mo Sema) + $0 due today
                   </td>
                 </tr>
 
@@ -1695,6 +1569,12 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Off-label BMI consent, dose-reduction restart agreement, diabetes Rx &amp; allergy screens
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Accordion contraindication screening, allergy &amp; Rx free-text validation, state match
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Password account creation + TCPA SMS/phone verification + HSA/FSA eligibility
+                  </td>
                 </tr>
 
                 <tr>
@@ -1710,6 +1590,12 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Deferred card charge until clinician approval (48h) + free expedited shipping
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Only charged if prescribed + free overnight shipping &amp; Klarna/Affirm BNPL
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    48h clinician review + free next-day shipping + patient portal tracking
                   </td>
                 </tr>
 
