@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Flow Capture",
+  "version": "1.0.0",
+  "description": "Capture a screenshot and page HTML/CSS code from any telehealth intake step and send it directly to your Antigravity workspace.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://localhost:4173/*",
+    "http://127.0.0.1:4173/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Antigravity Flow Capture",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "capture-step": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Capture screenshot and code for the current step"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["network-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

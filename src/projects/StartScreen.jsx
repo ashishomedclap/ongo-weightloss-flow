@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import fridaysLogoImg from '../assets/fridays/fridays-logo.png';
 import OngoClockIcon from '../components/common/OngoClockIcon';
 import MochiLogo from './join-mochi/MochiLogo';
+import edenTileLogo from '../assets/eden/eden-logo.png';
+import { EdenLogo } from './join-eden/EdenHeader';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -70,6 +72,16 @@ export default function StartScreen({ onSelectProject }) {
       window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
     }
     onSelectProject('join-mochi');
+  };
+
+  const handleLaunchEdenFrame = (frameNum) => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('project', 'join-eden');
+      params.set('frame', String(frameNum));
+      window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    }
+    onSelectProject('join-eden');
   };
 
   return (
@@ -149,11 +161,11 @@ export default function StartScreen({ onSelectProject }) {
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Ongo & Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>4 Full Flows</div>
-              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1, V2 & Competitors</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>6 Full Flows</div>
+              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1–V3 & 3 Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>89 Screens</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>119 Screens</div>
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Interactive Coverage</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
@@ -179,7 +191,7 @@ export default function StartScreen({ onSelectProject }) {
                 transition: 'all 0.15s ease'
               }}
             >
-              All Projects (5)
+              All Projects (6)
             </button>
             <button
               type="button"
@@ -213,7 +225,7 @@ export default function StartScreen({ onSelectProject }) {
                 transition: 'all 0.15s ease'
               }}
             >
-              ⚖️ Competitors (2)
+              ⚖️ Competitors (3)
             </button>
           </div>
         </header>
@@ -1067,7 +1079,7 @@ export default function StartScreen({ onSelectProject }) {
                       borderRadius: '8px',
                       letterSpacing: '0.04em'
                     }}>
-                      2 BENCHMARKS AVAILABLE
+                      3 BENCHMARKS AVAILABLE
                     </span>
                   </div>
                   <p style={{ fontSize: '13.5px', color: '#6B7280', margin: '2px 0 0' }}>
@@ -1077,7 +1089,7 @@ export default function StartScreen({ onSelectProject }) {
               </div>
 
               <div style={{ fontSize: '12.5px', color: '#4B5563', fontWeight: 600 }}>
-                1. Join Fridays &bull; 2. Join Mochi
+                1. Join Fridays &bull; 2. Join Mochi &bull; 3. Eden Health
               </div>
             </div>
 
@@ -1391,6 +1403,175 @@ export default function StartScreen({ onSelectProject }) {
                 </button>
               </div>
 
+              {/* ================================================= */}
+              {/* COMPETITOR 3: JOIN EDEN                           */}
+              {/* ================================================= */}
+              <div style={{
+                background: '#FFFFFF',
+                borderRadius: '22px',
+                border: '1px solid #E5E7EB',
+                padding: '28px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.04)',
+                position: 'relative',
+                overflow: 'hidden'
+              }}>
+                <div style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: '5px',
+                  background: 'linear-gradient(90deg, #1D1D1F, #52525B)'
+                }} />
+
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
+                    <div style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      background: '#F4F4F5',
+                      color: '#1D1D1F',
+                      fontSize: '11.5px',
+                      fontWeight: 800,
+                      padding: '4px 10px',
+                      borderRadius: '8px',
+                      border: '1px solid #E4E4E7'
+                    }}>
+                      <span>COMPETITOR 3</span>
+                    </div>
+                    <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#6B7280' }}>
+                      25 Steps (Complete)
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+                    <img
+                      src={edenTileLogo}
+                      alt="Eden Health"
+                      style={{
+                        width: '50px',
+                        height: '50px',
+                        borderRadius: '14px',
+                        objectFit: 'cover',
+                        boxShadow: '0 4px 12px rgba(4, 57, 39, 0.18)'
+                      }}
+                    />
+                    <div style={{
+                      height: '50px',
+                      padding: '0 14px',
+                      borderRadius: '14px',
+                      background: '#FAF9F6',
+                      border: '1px solid #E5E7EB',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <EdenLogo height={24} />
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                    <h3 style={{ fontSize: '22px', fontWeight: 800, color: '#111827', margin: 0 }}>
+                      Eden Health
+                    </h3>
+                    <span style={{ fontSize: '11.5px', background: '#1D1D1F', color: '#FFF', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
+                      25 Steps
+                    </span>
+                  </div>
+                  <p style={{ fontSize: '13px', color: '#6B7280', margin: '0 0 12px', fontWeight: 600 }}>
+                    app.eden.health/intake/weightloss-v2
+                  </p>
+
+                  <p style={{ fontSize: '14px', color: '#4B5563', lineHeight: 1.55, marginBottom: '16px' }}>
+                    25-step Teleform GLP-1 funnel featuring standard vs. microdose selection, live BMI ring gauge, conditional clinical consents, and transparent $99/$129 checkout.
+                  </p>
+
+                  {/* Highlights */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
+                      <Check size={15} color="#1D1D1F" />
+                      <span>Live BMI Ring Gauge &amp; Off-Label BMI Consent</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
+                      <Check size={15} color="#1D1D1F" />
+                      <span>Conditional Dose-Reduction Gate &amp; Pharmacy Badges</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#1F2937', fontWeight: 600 }}>
+                      <Check size={15} color="#1D1D1F" />
+                      <span>$99 Semaglutide / $129 Tirzepatide + 10% Warranty</span>
+                    </div>
+                  </div>
+
+                  {/* Direct Step Jumps */}
+                  <div style={{
+                    background: '#F9FAFB',
+                    borderRadius: '12px',
+                    padding: '10px 14px',
+                    marginBottom: '20px',
+                    fontSize: '12px',
+                    color: '#4B5563'
+                  }}>
+                    <span style={{ fontWeight: 700, color: '#111827', display: 'block', marginBottom: '4px' }}>
+                      Direct Step Jumps:
+                    </span>
+                    <span
+                      onClick={() => handleLaunchEdenFrame(1)}
+                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
+                    >
+                      Step 1 (Goals)
+                    </span>
+                    <span
+                      onClick={() => handleLaunchEdenFrame(3)}
+                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
+                    >
+                      Step 3 (BMI)
+                    </span>
+                    <span
+                      onClick={() => handleLaunchEdenFrame(23)}
+                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', marginRight: '10px' }}
+                    >
+                      Step 23 (Summary)
+                    </span>
+                    <span
+                      onClick={() => handleLaunchEdenFrame(25)}
+                      style={{ color: '#1D1D1F', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline' }}
+                    >
+                      Step 25 (Checkout)
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectProject('join-eden')}
+                  style={{
+                    width: '100%',
+                    background: '#1D1D1F',
+                    color: '#FFFFFF',
+                    border: 'none',
+                    height: '48px',
+                    borderRadius: '12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    fontWeight: 700,
+                    fontSize: '14.5px',
+                    cursor: 'pointer',
+                    transition: 'background 0.15s ease'
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = '#3F3F46'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = '#1D1D1F'; }}
+                >
+                  <span>Launch Eden Health Flow</span>
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+
             </div>
           </section>
         )}
@@ -1435,6 +1616,9 @@ export default function StartScreen({ onSelectProject }) {
                   <th style={{ padding: '12px 16px', color: '#000045', fontWeight: 800 }}>
                     🟣 2. Join Mochi
                   </th>
+                  <th style={{ padding: '12px 16px', color: '#1D1D1F', fontWeight: 800 }}>
+                    🖤 3. Eden Health
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -1446,6 +1630,7 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>10 Structured Screens</td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>29 Single-question Frames</td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>25 Teleform Steps</td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1458,6 +1643,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Micro-step eligibility quiz + 6-month projection calculation
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Single-question Teleform + live BMI ring gauge + conditional consent gates
                   </td>
                 </tr>
 
@@ -1472,6 +1660,9 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Provider communication preference quiz + care team profile
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Animated care-review progress screen with physician portrait
+                  </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1484,6 +1675,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Subscription ($79/mo) + medication copay or compounding tiers
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    All-in Semaglutide ($99/mo) &amp; Tirzepatide ($129/mo) + 10% weight-loss warranty
                   </td>
                 </tr>
 
@@ -1498,6 +1692,9 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Insurance card photo upload, prior medication history, safety exclusions
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Off-label BMI consent, dose-reduction restart agreement, diabetes Rx &amp; allergy screens
+                  </td>
                 </tr>
 
                 <tr>
@@ -1510,6 +1707,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Post-payment provider matching and asynchronous message portal
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Deferred card charge until clinician approval (48h) + free expedited shipping
                   </td>
                 </tr>
 

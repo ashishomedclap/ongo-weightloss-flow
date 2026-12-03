@@ -5,14 +5,16 @@ import OngoFlowV2 from './projects/ongo-v2/OngoFlow';
 import OngoFlowV3 from './projects/ongo-v3/OngoFlow';
 import MochiFlow from './projects/join-mochi/CompetitorFlow';
 import JoinFridaysFlow from './projects/join-fridays/JoinFridaysFlow';
+import JoinEdenFlow from './projects/join-eden/JoinEdenFlow';
 import { Layers } from 'lucide-react';
 
 const getInitialProject = () => {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const p = params.get('project');
-    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'welcome' || p === 'start') {
+    if (p === 'ongo' || p === 'ongo-v1' || p === 'ongo-v2' || p === 'v2' || p === 'ongo-v3' || p === 'v3' || p === 'join-mochi' || p === 'competitor' || p === 'join-fridays' || p === 'join-eden' || p === 'eden' || p === 'welcome' || p === 'start') {
       if (p === 'competitor') return 'join-mochi';
+      if (p === 'eden') return 'join-eden';
       if (p === 'ongo-v1') return 'ongo';
       if (p === 'v2') return 'ongo-v2';
       if (p === 'v3') return 'ongo-v3';
@@ -121,6 +123,7 @@ export default function App() {
             <optgroup label="Competitors">
               <option value="join-fridays">🟠 1. Join Fridays (10 Screens)</option>
               <option value="join-mochi">🟣 2. Join Mochi (29 Frames)</option>
+              <option value="join-eden">🖤 3. Eden Health (25 Steps)</option>
             </optgroup>
           </select>
         </div>
@@ -149,6 +152,10 @@ export default function App() {
 
       {(project === 'join-mochi' || project === 'competitor') && (
         <MochiFlow onBackToWelcome={() => setProject('welcome')} />
+      )}
+
+      {project === 'join-eden' && (
+        <JoinEdenFlow onBackToWelcome={() => setProject('welcome')} />
       )}
     </div>
   );

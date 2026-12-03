@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#065f46" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)" stroke="rgba(255,255,255,0.18)" stroke-width="3" />
+  <!-- Viewfinder corners -->
+  <path d="M30 44V34a4 4 0 0 1 4-4h10" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" />
+  <path d="M84 30h10a4 4 0 0 1 4 4v10" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" />
+  <path d="M98 84v10a4 4 0 0 1-4 4H84" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" />
+  <path d="M44 98H34a4 4 0 0 1-4-4V84" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" />
+  <!-- Code brackets & spark -->
+  <path d="M51 51L39 64l12 13" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M77 51l12 13-12 13" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M68 47l-8 34" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" />
+</svg>
