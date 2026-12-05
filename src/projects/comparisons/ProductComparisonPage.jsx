@@ -6,7 +6,6 @@ const BRAND_PRODUCTS = [
     id: 'ongo',
     name: 'Ongo Weight Loss',
     accent: '#1F4F3D',
-    badgeBg: '#E8F5E9',
     semaglutide: 'Compounded Semaglutide (Bundled)',
     tirzepatide: 'Physician’s Choice / Compounded GLP-1',
     microdoseOrBranded: 'GLP-1 Dose Matching (from prior Rx)',
@@ -20,7 +19,6 @@ const BRAND_PRODUCTS = [
     id: 'join-fridays',
     name: 'Join Fridays',
     accent: '#363F33',
-    badgeBg: '#FFF1EE',
     semaglutide: 'Compounded Semaglutide (From $129/mo)',
     tirzepatide: 'Compounded Tirzepatide (From $179/mo)',
     microdoseOrBranded: 'GLP-1 Microdose Formulation (From $89/mo)',
@@ -34,7 +32,6 @@ const BRAND_PRODUCTS = [
     id: 'join-mochi',
     name: 'Join Mochi',
     accent: '#000045',
-    badgeBg: '#EAEAF2',
     semaglutide: 'Compounded Semaglutide Injectable',
     tirzepatide: 'FDA-Approved & Compounded Injectables',
     microdoseOrBranded: 'Brand-name + Insurance Prior Auth',
@@ -48,7 +45,6 @@ const BRAND_PRODUCTS = [
     id: 'join-eden',
     name: 'Eden Health',
     accent: '#1D1D1F',
-    badgeBg: '#F4F4F5',
     semaglutide: 'Compounded Semaglutide ($99/mo)',
     tirzepatide: 'Compounded Tirzepatide ($129/mo)',
     microdoseOrBranded: 'Standard vs. Microdose Goal Option (Step 1)',
@@ -62,7 +58,6 @@ const BRAND_PRODUCTS = [
     id: 'science-and-co',
     name: 'Science & Co',
     accent: '#0362fe',
-    badgeBg: '#EFF6FF',
     semaglutide: 'Compounded Semaglutide ($79–$99/mo)',
     tirzepatide: 'Compounded Tirzepatide ($109–$129/mo)',
     microdoseOrBranded: 'Start at Beginning vs. Match Current Dose (Step 8)',
@@ -76,7 +71,6 @@ const BRAND_PRODUCTS = [
     id: 'rx-saludable',
     name: 'RxSaludable',
     accent: '#17974c',
-    badgeBg: '#ECFDF5',
     semaglutide: 'Compounded Semaglutide ($99 intro / $135–$299/mo)',
     tirzepatide: 'Compounded Tirzepatide ($199 intro / $199–$399/mo)',
     microdoseOrBranded: 'Bilingual GLP-1 Care (English / Español)',
@@ -85,15 +79,29 @@ const BRAND_PRODUCTS = [
     shipping: 'Free expedited / next-day shipping + home injection kit',
     extras: '$0 Due Today, $80 OFF promo, HSA/FSA eligible, Dr. Ozita bilingual care',
     targetScreen: { project: 'rx-saludable', frame: '15' }
+  },
+  {
+    id: 'good-rx',
+    name: 'GoodRx',
+    accent: '#12110F',
+    semaglutide: 'Wegovy® tablet & pen ($199/mo+)',
+    tirzepatide: 'Zepbound® KwikPen® ($299/mo+)',
+    microdoseOrBranded: '100% Brand-Name FDA-Approved Only (No Compounds) + Foundayo™',
+    samePriceAllDoses: false,
+    dosagePolicy: 'Dose-tiered manufacturer Rx pricing + $39/mo telehealth consult',
+    shipping: '12-chain local pharmacy pickup or home delivery',
+    extras: 'Wheel clinical review, 2-step Photo ID & Selfie check, GoodRx discounts',
+    targetScreen: { project: 'good-rx', frame: '23' }
   }
 ];
 
 export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow }) {
-  const [filter, setFilter] = useState('all'); // 'all', 'same-price', 'microdose'
+  const [filter, setFilter] = useState('all'); // 'all', 'same-price', 'microdose', 'brand-only'
 
   const filteredBrands = BRAND_PRODUCTS.filter((b) => {
     if (filter === 'same-price') return b.samePriceAllDoses;
     if (filter === 'microdose') return b.id === 'join-fridays' || b.id === 'join-eden' || b.id === 'science-and-co';
+    if (filter === 'brand-only') return b.id === 'good-rx' || b.id === 'join-mochi';
     return true;
   });
 
@@ -112,9 +120,9 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
     <div
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(180deg, #F5F7F5 0%, #FFFFFF 100%)',
-        fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        color: '#111827',
+        background: '#F8F6F0',
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+        color: '#12110F',
         padding: '32px 20px 80px'
       }}
     >
@@ -126,15 +134,15 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            padding: '8px 14px',
-            borderRadius: '10px',
-            border: '1px solid #E5E7EB',
+            padding: '8px 16px',
+            borderRadius: '9999px',
+            border: '1px solid #D8D5CC',
             background: '#FFFFFF',
-            color: '#374151',
+            color: '#12110F',
             fontSize: '13px',
             fontWeight: 700,
             cursor: 'pointer',
-            marginBottom: '20px'
+            marginBottom: '22px'
           }}
         >
           <ArrowLeft size={15} />
@@ -148,45 +156,48 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              background: '#EEF2FF',
-              color: '#3730A3',
-              padding: '5px 12px',
-              borderRadius: '999px',
+              background: '#FEFCE8',
+              border: '1px solid #FDE047',
+              color: '#12110F',
+              padding: '5px 14px',
+              borderRadius: '9999px',
               fontSize: '11.5px',
               fontWeight: 800,
-              marginBottom: '10px'
+              marginBottom: '12px'
             }}
           >
             <Pill size={14} />
             <span>PRODUCT &amp; FORMULATION BENCHMARK</span>
           </div>
-          <h1 style={{ fontSize: '32px', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '32px', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em', color: '#12110F' }}>
             GLP-1 Product &amp; Formulation Comparison
           </h1>
-          <p style={{ fontSize: '15px', color: '#4B5563', margin: 0, maxWidth: '720px', lineHeight: 1.5 }}>
-            Compare medications, dosage titration policies, microdosing options, pharmacy fulfillment, and clinical add-ons across Ongo and all 5 competitors.
+          <p style={{ fontSize: '15px', color: '#4B4943', margin: 0, maxWidth: '740px', lineHeight: 1.5 }}>
+            Compare medications, dosage titration policies, microdosing vs. brand-name options, pharmacy fulfillment, and clinical add-ons across Ongo and all 6 competitors.
           </p>
 
           {/* Filter Pills */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '20px' }}>
             {[
-              { id: 'all', label: 'All Brands (6)' },
+              { id: 'all', label: 'All Brands (7)' },
               { id: 'same-price', label: 'Same Price Every Dose (3)' },
-              { id: 'microdose', label: 'Microdose / Custom Dose Matching (3)' }
+              { id: 'microdose', label: 'Microdose / Custom Dose Matching (3)' },
+              { id: 'brand-only', label: 'Brand-Name / Insurance Options (2)' }
             ].map((pill) => (
               <button
                 key={pill.id}
                 type="button"
                 onClick={() => setFilter(pill.id)}
                 style={{
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  border: 'none',
+                  padding: '8px 18px',
+                  borderRadius: '9999px',
+                  border: filter === pill.id ? '1px solid #12110F' : '1px solid #D8D5CC',
                   fontSize: '13px',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  background: filter === pill.id ? '#111827' : '#E5E7EB',
-                  color: filter === pill.id ? '#FFFFFF' : '#374151'
+                  background: filter === pill.id ? '#12110F' : '#FFFFFF',
+                  color: filter === pill.id ? '#FFFFFF' : '#4B4943',
+                  transition: 'all 0.15s ease'
                 }}
               >
                 {pill.label}
@@ -199,17 +210,17 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
-            border: '1px solid #E5E7EB',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
+            borderRadius: '18px',
+            border: '1px solid #DCD9D0',
+            boxShadow: '0 4px 18px rgba(18, 17, 15, 0.04)',
             overflowX: 'auto',
             marginBottom: '36px'
           }}
         >
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left' }}>
             <thead>
-              <tr style={{ background: '#F9FAFB', borderBottom: '2px solid #E5E7EB' }}>
-                <th style={{ padding: '14px 16px', fontWeight: 800, color: '#374151', minWidth: '170px' }}>
+              <tr style={{ background: '#F8F6F0', borderBottom: '2px solid #12110F' }}>
+                <th style={{ padding: '14px 16px', fontWeight: 800, color: '#12110F', minWidth: '170px' }}>
                   Product Dimension
                 </th>
                 {filteredBrands.map((b) => (
@@ -219,7 +230,7 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
                       padding: '14px 16px',
                       fontWeight: 800,
                       color: b.accent,
-                      background: b.id === 'ongo' ? '#F0F9F2' : 'transparent',
+                      background: b.id === 'good-rx' ? '#FEFCE8' : b.id === 'ongo' ? '#F0F9F2' : 'transparent',
                       minWidth: '175px'
                     }}
                   >
@@ -229,25 +240,25 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
               </tr>
             </thead>
             <tbody>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>Semaglutide Offering</td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#374151' }}>{b.semaglutide}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#2F2E2A' }}>{b.semaglutide}</td>
                 ))}
               </tr>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>Tirzepatide Offering</td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#374151' }}>{b.tirzepatide}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#2F2E2A' }}>{b.tirzepatide}</td>
                 ))}
               </tr>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>Microdose / Branded / Special</td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#374151' }}>{b.microdoseOrBranded}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#2F2E2A' }}>{b.microdoseOrBranded}</td>
                 ))}
               </tr>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>Same Price Every Dose?</td>
                 {filteredBrands.map((b) => (
                   <td key={b.id} style={{ padding: '14px 16px' }}>
@@ -256,27 +267,27 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
                         <Check size={15} /> Yes (Flat Dose)
                       </span>
                     ) : (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: '#6B7280', fontWeight: 600 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', color: '#5C5A53', fontWeight: 600 }}>
                         <X size={15} /> Tiered / Membership
                       </span>
                     )}
                   </td>
                 ))}
               </tr>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>Dosage Policy</td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B5563' }}>{b.dosagePolicy}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B4943' }}>{b.dosagePolicy}</td>
                 ))}
               </tr>
-              <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
+              <tr style={{ borderBottom: '1px solid #ECEAE2' }}>
                 <td style={{ padding: '14px 16px', fontWeight: 700 }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                     <Truck size={14} /> Shipping &amp; Kit
                   </span>
                 </td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B5563' }}>{b.shipping}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B4943' }}>{b.shipping}</td>
                 ))}
               </tr>
               <tr>
@@ -286,7 +297,7 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
                   </span>
                 </td>
                 {filteredBrands.map((b) => (
-                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B5563' }}>{b.extras}</td>
+                  <td key={b.id} style={{ padding: '14px 16px', color: '#4B4943' }}>{b.extras}</td>
                 ))}
               </tr>
             </tbody>
@@ -294,8 +305,8 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
         </div>
 
         {/* Brand Product Quick-Launch Cards */}
-        <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sparkles size={18} color="#1F4F3D" />
+        <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 16px', display: 'flex', alignItems: 'center', gap: '8px', color: '#12110F' }}>
+          <Sparkles size={18} color="#12110F" />
           <span>Jump Directly to Each Brand&apos;s Product Selection Step</span>
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '18px' }}>
@@ -305,30 +316,36 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
               style={{
                 background: '#FFFFFF',
                 borderRadius: '18px',
-                border: '1px solid #E5E7EB',
+                border: b.id === 'good-rx' ? '2px solid #12110F' : '1px solid #DCD9D0',
                 padding: '22px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '14px'
+                gap: '14px',
+                boxShadow: '0 2px 12px rgba(18, 17, 15, 0.04)'
               }}
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
                   <span style={{ fontSize: '18px', fontWeight: 800, color: b.accent }}>{b.name}</span>
                   {b.samePriceAllDoses && (
-                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '999px', background: '#DCFCE7', color: '#15803D' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', background: '#F9E547', color: '#12110F' }}>
                       Flat Dose Price
                     </span>
                   )}
+                  {b.id === 'good-rx' && (
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 10px', borderRadius: '9999px', background: '#F9E547', color: '#12110F' }}>
+                      Brand-Name Only
+                    </span>
+                  )}
                 </div>
-                <div style={{ fontSize: '13px', color: '#374151', marginBottom: '6px' }}>
+                <div style={{ fontSize: '13px', color: '#2F2E2A', marginBottom: '6px' }}>
                   <strong>Semaglutide:</strong> {b.semaglutide}
                 </div>
-                <div style={{ fontSize: '13px', color: '#374151', marginBottom: '6px' }}>
+                <div style={{ fontSize: '13px', color: '#2F2E2A', marginBottom: '6px' }}>
                   <strong>Tirzepatide:</strong> {b.tirzepatide}
                 </div>
-                <div style={{ fontSize: '12.5px', color: '#6B7280' }}>{b.extras}</div>
+                <div style={{ fontSize: '12.5px', color: '#5C5A53' }}>{b.extras}</div>
               </div>
 
               <button
@@ -336,10 +353,10 @@ export default function ProductComparisonPage({ onBackToWelcome, onLaunchFlow })
                 onClick={() => handleOpenFlow(b.targetScreen)}
                 style={{
                   width: '100%',
-                  height: '42px',
-                  borderRadius: '10px',
+                  height: '44px',
+                  borderRadius: '9999px',
                   border: 'none',
-                  background: b.accent,
+                  background: '#12110F',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '13.5px',

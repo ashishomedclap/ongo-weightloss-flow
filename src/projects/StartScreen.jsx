@@ -6,6 +6,7 @@ import edenTileLogo from '../assets/eden/eden-logo.png';
 import { EdenLogo } from './join-eden/EdenHeader';
 import { ScienceLogo } from './science-and-co/ScienceHeader';
 import { RxSaludableLogo } from './rx-saludable/RxSaludableHeader';
+import goodrxLogo from '../assets/good-rx/goodrx-logo.svg';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -106,12 +107,22 @@ export default function StartScreen({ onSelectProject }) {
     onSelectProject('rx-saludable');
   };
 
+  const handleLaunchGoodRxFrame = (frameNum) => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.set('project', 'good-rx');
+      params.set('frame', String(frameNum));
+      window.history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    }
+    onSelectProject('good-rx');
+  };
+
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(180deg, #F5F7F5 0%, #FFFFFF 100%)',
-      fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      color: '#111827',
+      background: '#F8F6F0',
+      fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+      color: '#12110F',
       padding: '40px 20px 80px'
     }}>
       <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
@@ -128,25 +139,25 @@ export default function StartScreen({ onSelectProject }) {
             gap: '8px',
             padding: '6px 16px',
             borderRadius: '999px',
-            background: 'rgba(31, 79, 61, 0.08)',
-            border: '1px solid rgba(31, 79, 61, 0.18)',
-            color: '#1F4F3D',
+            background: '#FEFCE8',
+            border: '1px solid #FDE047',
+            color: '#12110F',
             fontSize: '12.5px',
             fontWeight: 800,
             letterSpacing: '0.04em',
             textTransform: 'uppercase',
             marginBottom: '18px'
           }}>
-            <Sparkles size={14} color="#1F4F3D" />
+            <Sparkles size={14} color="#12110F" />
             <span>Telehealth Flow Comparison & Clinical Study Portal</span>
           </div>
 
           {/* Main Title */}
           <h1 style={{
             fontSize: 'clamp(28px, 4vw, 42px)',
-            fontWeight: 900,
+            fontWeight: 800,
             lineHeight: 1.15,
-            color: '#111827',
+            color: '#12110F',
             margin: '0 0 16px',
             letterSpacing: '-0.03em'
           }}>
@@ -172,8 +183,8 @@ export default function StartScreen({ onSelectProject }) {
             padding: '12px 20px',
             background: '#FFFFFF',
             borderRadius: '16px',
-            border: '1px solid #E5E7EB',
-            boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
+            border: '1px solid #DCD9D0',
+            boxShadow: '0 2px 10px rgba(18, 17, 15, 0.04)',
             maxWidth: '720px',
             width: '100%',
             boxSizing: 'border-box'
@@ -183,11 +194,11 @@ export default function StartScreen({ onSelectProject }) {
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Ongo & Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>8 Full Flows</div>
-              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1–V3 & 5 Competitors</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563EB' }}>9 Full Flows</div>
+              <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>V1–V3 & 6 Competitors</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
-              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>147 Screens</div>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#059669' }}>181 Screens</div>
               <div style={{ fontSize: '12px', color: '#6B7280', fontWeight: 600 }}>Interactive Coverage</div>
             </div>
             <div style={{ padding: '6px 10px', textAlign: 'center', borderLeft: '1px solid #F3F4F6' }}>
@@ -202,31 +213,31 @@ export default function StartScreen({ onSelectProject }) {
               type="button"
               onClick={() => setFilterCategory('all')}
               style={{
-                padding: '7px 18px',
-                borderRadius: '999px',
+                padding: '8px 18px',
+                borderRadius: '9999px',
                 fontSize: '13px',
                 fontWeight: 700,
-                border: 'none',
+                border: filterCategory === 'all' ? '1px solid #12110F' : '1px solid #D8D5CC',
                 cursor: 'pointer',
-                background: filterCategory === 'all' ? '#111827' : '#E5E7EB',
-                color: filterCategory === 'all' ? '#FFFFFF' : '#4B5563',
+                background: filterCategory === 'all' ? '#12110F' : '#FFFFFF',
+                color: filterCategory === 'all' ? '#FFFFFF' : '#4B4943',
                 transition: 'all 0.15s ease'
               }}
             >
-              All Projects (8)
+              All Projects (9)
             </button>
             <button
               type="button"
               onClick={() => setFilterCategory('ongo')}
               style={{
-                padding: '7px 18px',
-                borderRadius: '999px',
+                padding: '8px 18px',
+                borderRadius: '9999px',
                 fontSize: '13px',
                 fontWeight: 700,
-                border: 'none',
+                border: filterCategory === 'ongo' ? '1px solid #12110F' : '1px solid #D8D5CC',
                 cursor: 'pointer',
-                background: filterCategory === 'ongo' ? '#1F4F3D' : '#E8F5E9',
-                color: filterCategory === 'ongo' ? '#FFFFFF' : '#1F4F3D',
+                background: filterCategory === 'ongo' ? '#12110F' : '#FFFFFF',
+                color: filterCategory === 'ongo' ? '#FFFFFF' : '#4B4943',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -236,31 +247,31 @@ export default function StartScreen({ onSelectProject }) {
               type="button"
               onClick={() => setFilterCategory('competitors')}
               style={{
-                padding: '7px 18px',
-                borderRadius: '999px',
+                padding: '8px 18px',
+                borderRadius: '9999px',
                 fontSize: '13px',
                 fontWeight: 700,
-                border: 'none',
+                border: filterCategory === 'competitors' ? '1px solid #12110F' : '1px solid #D8D5CC',
                 cursor: 'pointer',
-                background: filterCategory === 'competitors' ? '#374151' : '#F3F4F6',
-                color: filterCategory === 'competitors' ? '#FFFFFF' : '#374151',
+                background: filterCategory === 'competitors' ? '#12110F' : '#FFFFFF',
+                color: filterCategory === 'competitors' ? '#FFFFFF' : '#4B4943',
                 transition: 'all 0.15s ease'
               }}
             >
-              ⚖️ Competitors (5)
+              ⚖️ Competitors (6)
             </button>
             <button
               type="button"
               onClick={() => onSelectProject('compare-products')}
               style={{
-                padding: '7px 18px',
-                borderRadius: '999px',
+                padding: '8px 18px',
+                borderRadius: '9999px',
                 fontSize: '13px',
                 fontWeight: 700,
-                border: '1px solid #C7D2FE',
+                border: '1.5px solid #12110F',
                 cursor: 'pointer',
-                background: '#EEF2FF',
-                color: '#3730A3',
+                background: '#F9E547',
+                color: '#12110F',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -270,14 +281,14 @@ export default function StartScreen({ onSelectProject }) {
               type="button"
               onClick={() => onSelectProject('compare-pricing')}
               style={{
-                padding: '7px 18px',
-                borderRadius: '999px',
+                padding: '8px 18px',
+                borderRadius: '9999px',
                 fontSize: '13px',
                 fontWeight: 700,
-                border: '1px solid #A7F3D0',
+                border: '1.5px solid #12110F',
                 cursor: 'pointer',
-                background: '#ECFDF5',
-                color: '#065F46',
+                background: '#F9E547',
+                color: '#12110F',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -1105,7 +1116,7 @@ export default function StartScreen({ onSelectProject }) {
               flexWrap: 'wrap',
               gap: '12px',
               paddingBottom: '14px',
-              borderBottom: '2px solid #E5E7EB',
+              borderBottom: '2px solid #DCD9D0',
               marginBottom: '24px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -1113,11 +1124,11 @@ export default function StartScreen({ onSelectProject }) {
                   width: '36px',
                   height: '36px',
                   borderRadius: '10px',
-                  background: '#111827',
+                  background: '#F9E547',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#FFFFFF'
+                  color: '#12110F'
                 }}>
                   <Scale size={20} />
                 </div>
@@ -1135,7 +1146,7 @@ export default function StartScreen({ onSelectProject }) {
                       borderRadius: '8px',
                       letterSpacing: '0.04em'
                     }}>
-                      5 BENCHMARKS AVAILABLE
+                      6 BENCHMARKS AVAILABLE
                     </span>
                   </div>
                   <p style={{ fontSize: '13.5px', color: '#6B7280', margin: '2px 0 0' }}>
@@ -1145,7 +1156,7 @@ export default function StartScreen({ onSelectProject }) {
               </div>
 
               <div style={{ fontSize: '12.5px', color: '#4B5563', fontWeight: 600 }}>
-                1. Join Fridays &bull; 2. Join Mochi &bull; 3. Eden Health &bull; 4. Science &amp; Co &bull; 5. RxSaludable
+                1. Join Fridays &bull; 2. Join Mochi &bull; 3. Eden Health &bull; 4. Science &amp; Co &bull; 5. RxSaludable &bull; 6. GoodRx
               </div>
             </div>
 
@@ -1309,19 +1320,50 @@ export default function StartScreen({ onSelectProject }) {
                     { label: 'Step 17 (Checkout)', onClick: () => handleLaunchRxSaludableFrame(17) }
                   ],
                   cta: 'Launch RxSaludable Flow'
+                },
+                {
+                  id: 'good-rx',
+                  badge: 'COMPETITOR 6',
+                  status: '34 Steps (Deduped)',
+                  countPill: '34 Steps',
+                  title: 'GoodRx',
+                  url: 'goodrx.com/subscriptions/conditions/weight-loss',
+                  description: 'Brand-name-only GLP-1 telehealth flow featuring Wheel clinical intake, pharmacy chain & store locator, ID/selfie verification, and $39/mo consult + pharmacy pickup checkout.',
+                  accentGradient: 'linear-gradient(90deg, #F9E547, #12110F)',
+                  badgeBg: '#FEFCE8',
+                  badgeColor: '#854D0E',
+                  badgeBorder: '#FDE047',
+                  primaryColor: '#12110F',
+                  logoNode: (
+                    <div style={{ height: '50px', padding: '0 16px', borderRadius: '14px', background: '#FFFFFF', border: '1px solid #E5E7EB', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <img src={goodrxLogo} alt="GoodRx" style={{ height: '24px', width: 'auto' }} />
+                    </div>
+                  ),
+                  highlights: [
+                    'Brand-Name GLP-1s (Wegovy, Zepbound, Foundayo)',
+                    '12-Chain Local Pharmacy & Store Selector',
+                    '3-Stage Roadmap + ID & Selfie Verification'
+                  ],
+                  jumps: [
+                    { label: 'Step 1 (Intro)', onClick: () => handleLaunchGoodRxFrame(1) },
+                    { label: 'Step 23 (Treatments)', onClick: () => handleLaunchGoodRxFrame(23) },
+                    { label: 'Step 24 (Pharmacy)', onClick: () => handleLaunchGoodRxFrame(24) },
+                    { label: 'Step 34 (Checkout)', onClick: () => handleLaunchGoodRxFrame(34) }
+                  ],
+                  cta: 'Launch GoodRx Flow'
                 }
               ].map((card) => (
                 <div
                   key={card.id}
                   style={{
                     background: '#FFFFFF',
-                    borderRadius: '22px',
-                    border: '1px solid #E5E7EB',
+                    borderRadius: '18px',
+                    border: '1px solid #DCD9D0',
                     padding: '28px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    boxShadow: '0 6px 24px rgba(0, 0, 0, 0.04)',
+                    boxShadow: '0 4px 18px rgba(18, 17, 15, 0.04)',
                     position: 'relative',
                     overflow: 'hidden'
                   }}
@@ -1397,12 +1439,12 @@ export default function StartScreen({ onSelectProject }) {
 
                     <div
                       style={{
-                        background: '#F9FAFB',
-                        border: '1px solid #E5E7EB',
-                        borderRadius: '10px',
+                        background: '#F8F6F0',
+                        border: '1px solid #DCD9D0',
+                        borderRadius: '12px',
                         padding: '10px 12px',
                         fontSize: '12px',
-                        color: '#6B7280',
+                        color: '#4B4943',
                         marginBottom: '18px',
                         lineHeight: 1.6
                       }}
@@ -1435,7 +1477,7 @@ export default function StartScreen({ onSelectProject }) {
                       color: '#FFFFFF',
                       border: 'none',
                       height: '48px',
-                      borderRadius: '12px',
+                      borderRadius: '9999px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1463,19 +1505,19 @@ export default function StartScreen({ onSelectProject }) {
         {/* ========================================================= */}
         <section style={{
           background: '#FFFFFF',
-          borderRadius: '24px',
-          border: '1px solid #E5E7EB',
+          borderRadius: '20px',
+          border: '1px solid #DCD9D0',
           padding: '32px',
-          boxShadow: '0 4px 18px rgba(0,0,0,0.03)'
+          boxShadow: '0 4px 18px rgba(18, 17, 15, 0.04)'
         }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-            <BookOpenCheck size={22} color="#1F4F3D" />
-            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#111827', margin: 0 }}>
+            <BookOpenCheck size={22} color="#12110F" />
+            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#12110F', margin: 0 }}>
               Telehealth Architecture Comparison Matrix
             </h3>
           </div>
-          <p style={{ fontSize: '14px', color: '#6B7280', margin: '0 0 24px', lineHeight: 1.5 }}>
+          <p style={{ fontSize: '14px', color: '#4B4943', margin: '0 0 24px', lineHeight: 1.5 }}>
             Analyze strategic differences in intake depth, physician trust generation, pricing disclosure, and checkout friction.
           </p>
 
@@ -1487,7 +1529,7 @@ export default function StartScreen({ onSelectProject }) {
               textAlign: 'left'
             }}>
               <thead>
-                <tr style={{ background: '#F9FAFB', borderBottom: '2px solid #E5E7EB' }}>
+                <tr style={{ background: '#F8F6F0', borderBottom: '2px solid #12110F' }}>
                   <th style={{ padding: '12px 16px', color: '#374151', fontWeight: 800 }}>Feature / Dimension</th>
                   <th style={{ padding: '12px 16px', color: '#1F4F3D', fontWeight: 800, background: '#F0F9F2' }}>
                     🌿 Ongo (V1 Survey)
@@ -1507,6 +1549,9 @@ export default function StartScreen({ onSelectProject }) {
                   <th style={{ padding: '12px 16px', color: '#17974c', fontWeight: 800 }}>
                     💚 5. RxSaludable
                   </th>
+                  <th style={{ padding: '12px 16px', color: '#854D0E', fontWeight: 800 }}>
+                    🟡 6. GoodRx
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -1521,6 +1566,7 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>25 Teleform Steps</td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>11 Next.js Intake Steps</td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>17 Bilingual Steps</td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>34 Deduped Steps</td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1542,6 +1588,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Behavioral motivation quiz + bilingual provider trust + $80 OFF promo funnel
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Warmup BMI + Descope auth + Wheel 13-question clinical &amp; contraindication intake
                   </td>
                 </tr>
 
@@ -1565,6 +1614,9 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Persistent Dr. Ozita avatar badge (&ldquo;Se habla espa&ntilde;ol&rdquo;) + 5 member reviews
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Wheel telehealth partner + &ldquo;No compounds / FDA approved&rdquo; trust screen
+                  </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid #F3F4F6' }}>
@@ -1586,6 +1638,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     $80 OFF first shipment + 1–12 mo tiers ($99–$152/mo Sema) + $0 due today
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    $39/mo telehealth subscription + separate brand-name pharmacy pickup ($199–$299+/mo)
                   </td>
                 </tr>
 
@@ -1609,6 +1664,9 @@ export default function StartScreen({ onSelectProject }) {
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     Password account creation + TCPA SMS/phone verification + HSA/FSA eligibility
                   </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    HIPAA &amp; Wheel consent + 2-step Photo ID &amp; Selfie upload + USPS address check
+                  </td>
                 </tr>
 
                 <tr>
@@ -1630,6 +1688,9 @@ export default function StartScreen({ onSelectProject }) {
                   </td>
                   <td style={{ padding: '14px 16px', color: '#4B5563' }}>
                     48h clinician review + free next-day shipping + patient portal tracking
+                  </td>
+                  <td style={{ padding: '14px 16px', color: '#4B5563' }}>
+                    Local pharmacy chain &amp; store pickup selector (12 chains) or home delivery
                   </td>
                 </tr>
 

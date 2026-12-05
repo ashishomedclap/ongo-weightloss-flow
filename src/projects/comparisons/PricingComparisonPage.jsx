@@ -113,6 +113,28 @@ const PRICING_DATA = [
     target: { project: 'join-mochi', frame: 'frame-28' }
   },
   {
+    id: 'good-rx',
+    name: 'GoodRx',
+    accent: '#12110F',
+    model: '$39/mo Consult + Separate Brand Rx',
+    chargeTiming: '$39/mo due now + Rx paid at pharmacy',
+    bnpl: 'Credit / Debit Card',
+    hsaFsa: 'GoodRx is NOT insurance',
+    semaglutide: {
+      monthly: { mo: 238, total: 238, note: '$39/mo consult + $199/mo Wegovy®' },
+      '3-month': null,
+      '6-month': null,
+      '12-month': null
+    },
+    tirzepatide: {
+      monthly: { mo: 338, total: 338, note: '$39/mo consult + $299/mo Zepbound®' },
+      '3-month': null,
+      '6-month': null,
+      '12-month': null
+    },
+    target: { project: 'good-rx', frame: '34' }
+  },
+  {
     id: 'ongo',
     name: 'Ongo Weight Loss',
     accent: '#1F4F3D',
@@ -138,7 +160,7 @@ const PRICING_DATA = [
 
 export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow }) {
   const [med, setMed] = useState('semaglutide');
-  const [term, setTerm] = useState('3-month');
+  const [term, setTerm] = useState('monthly');
 
   const ranked = [...PRICING_DATA].sort((a, b) => {
     const pa = a[med]?.[term]?.mo ?? 9999;
@@ -161,9 +183,9 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
     <div
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(180deg, #F5F7F5 0%, #FFFFFF 100%)',
-        fontFamily: "'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        color: '#111827',
+        background: '#F8F6F0',
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+        color: '#12110F',
         padding: '32px 20px 80px'
       }}
     >
@@ -175,15 +197,15 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            padding: '8px 14px',
-            borderRadius: '10px',
-            border: '1px solid #E5E7EB',
+            padding: '8px 16px',
+            borderRadius: '9999px',
+            border: '1px solid #D8D5CC',
             background: '#FFFFFF',
-            color: '#374151',
+            color: '#12110F',
             fontSize: '13px',
             fontWeight: 700,
             cursor: 'pointer',
-            marginBottom: '20px'
+            marginBottom: '22px'
           }}
         >
           <ArrowLeft size={15} />
@@ -197,28 +219,29 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              background: '#ECFDF5',
-              color: '#065F46',
-              padding: '5px 12px',
-              borderRadius: '999px',
+              background: '#FEFCE8',
+              border: '1px solid #FDE047',
+              color: '#12110F',
+              padding: '5px 14px',
+              borderRadius: '9999px',
               fontSize: '11.5px',
               fontWeight: 800,
-              marginBottom: '10px'
+              marginBottom: '12px'
             }}
           >
             <DollarSign size={14} />
             <span>PRICING &amp; CHECKOUT BENCHMARK</span>
           </div>
-          <h1 style={{ fontSize: '32px', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '32px', fontWeight: 800, margin: '0 0 8px', letterSpacing: '-0.02em', color: '#12110F' }}>
             GLP-1 Pricing &amp; Payment Comparison
           </h1>
-          <p style={{ fontSize: '15px', color: '#4B5563', margin: 0, maxWidth: '740px', lineHeight: 1.5 }}>
-            Compare monthly vs. multi-month pricing, upfront charge timing, BNPL options, and all-in vs. membership models across all 6 flows.
+          <p style={{ fontSize: '15px', color: '#4B4943', margin: 0, maxWidth: '740px', lineHeight: 1.5 }}>
+            Compare monthly vs. multi-month pricing, upfront charge timing, BNPL options, and all-in vs. consult + pharmacy models across all 7 flows.
           </p>
 
           {/* Controls */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', marginTop: '20px', alignItems: 'center' }}>
-            <div style={{ display: 'inline-flex', background: '#E5E7EB', borderRadius: '999px', padding: '4px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '20px', alignItems: 'center' }}>
+            <div style={{ display: 'inline-flex', background: '#FFFFFF', border: '1px solid #D8D5CC', borderRadius: '9999px', padding: '4px' }}>
               {[
                 { id: 'semaglutide', label: 'Semaglutide' },
                 { id: 'tirzepatide', label: 'Tirzepatide' }
@@ -229,13 +252,13 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
                   onClick={() => setMed(m.id)}
                   style={{
                     padding: '7px 18px',
-                    borderRadius: '999px',
+                    borderRadius: '9999px',
                     border: 'none',
                     fontSize: '13px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: med === m.id ? '#111827' : 'transparent',
-                    color: med === m.id ? '#FFFFFF' : '#374151'
+                    background: med === m.id ? '#12110F' : 'transparent',
+                    color: med === m.id ? '#FFFFFF' : '#4B4943'
                   }}
                 >
                   {m.label}
@@ -243,7 +266,7 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
               ))}
             </div>
 
-            <div style={{ display: 'inline-flex', background: '#E5E7EB', borderRadius: '999px', padding: '4px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'inline-flex', background: '#FFFFFF', border: '1px solid #D8D5CC', borderRadius: '9999px', padding: '4px', flexWrap: 'wrap' }}>
               {[
                 { id: 'monthly', label: 'Monthly' },
                 { id: '3-month', label: '3-Month' },
@@ -256,13 +279,13 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
                   onClick={() => setTerm(t.id)}
                   style={{
                     padding: '7px 16px',
-                    borderRadius: '999px',
+                    borderRadius: '9999px',
                     border: 'none',
                     fontSize: '13px',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: term === t.id ? '#1F4F3D' : 'transparent',
-                    color: term === t.id ? '#FFFFFF' : '#374151'
+                    background: term === t.id ? '#F9E547' : 'transparent',
+                    color: '#12110F'
                   }}
                 >
                   {t.label}
@@ -282,19 +305,20 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
                 style={{
                   background: '#FFFFFF',
                   borderRadius: '18px',
-                  border: idx === 0 && tier ? `2px solid ${b.accent}` : '1px solid #E5E7EB',
+                  border: idx === 0 && tier ? '2px solid #12110F' : '1px solid #DCD9D0',
                   padding: '22px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  gap: '14px'
+                  gap: '14px',
+                  boxShadow: '0 2px 12px rgba(18, 17, 15, 0.04)'
                 }}
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                     <span style={{ fontSize: '18px', fontWeight: 800, color: b.accent }}>{b.name}</span>
                     {idx === 0 && tier && (
-                      <span style={{ fontSize: '11px', fontWeight: 800, padding: '3px 9px', borderRadius: '999px', background: '#DCFCE7', color: '#15803D' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, padding: '3px 10px', borderRadius: '9999px', background: '#F9E547', color: '#12110F' }}>
                         Lowest /mo
                       </span>
                     )}
@@ -302,21 +326,21 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
 
                   {tier ? (
                     <>
-                      <div style={{ fontSize: '32px', fontWeight: 800, color: '#111827', lineHeight: 1.1 }}>
+                      <div style={{ fontSize: '32px', fontWeight: 800, color: '#12110F', lineHeight: 1.1 }}>
                         ${tier.mo}
-                        <span style={{ fontSize: '14px', fontWeight: 600, color: '#6B7280' }}>/mo</span>
+                        <span style={{ fontSize: '14px', fontWeight: 600, color: '#5C5A53' }}>/mo</span>
                       </div>
-                      <div style={{ fontSize: '12.5px', color: '#4B5563', marginTop: '4px', marginBottom: '12px' }}>
+                      <div style={{ fontSize: '12.5px', color: '#4B4943', marginTop: '4px', marginBottom: '12px' }}>
                         {tier.note}
                       </div>
                     </>
                   ) : (
-                    <div style={{ fontSize: '14px', color: '#9CA3AF', fontWeight: 600, padding: '14px 0' }}>
+                    <div style={{ fontSize: '14px', color: '#8F8C83', fontWeight: 600, padding: '14px 0' }}>
                       No {term} tier in captured flow
                     </div>
                   )}
 
-                  <div style={{ borderTop: '1px solid #F3F4F6', paddingTop: '10px', fontSize: '12.5px', color: '#374151', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                  <div style={{ borderTop: '1px solid #ECEAE2', paddingTop: '10px', fontSize: '12.5px', color: '#2F2E2A', display: 'flex', flexDirection: 'column', gap: '5px' }}>
                     <div><strong>Model:</strong> {b.model}</div>
                     <div><strong>Billing:</strong> {b.chargeTiming}</div>
                     <div><strong>BNPL / Pay:</strong> {b.bnpl}</div>
@@ -328,13 +352,13 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
                   onClick={() => handleOpenFlow(b.target)}
                   style={{
                     width: '100%',
-                    height: '40px',
-                    borderRadius: '10px',
+                    height: '44px',
+                    borderRadius: '9999px',
                     border: 'none',
-                    background: b.accent,
+                    background: '#12110F',
                     color: '#FFFFFF',
                     fontWeight: 700,
-                    fontSize: '13px',
+                    fontSize: '13.5px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -351,23 +375,23 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
         </div>
 
         {/* Full Pricing Matrix */}
-        <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <CreditCard size={18} color="#1F4F3D" />
+        <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: '8px', color: '#12110F' }}>
+          <CreditCard size={18} color="#12110F" />
           <span>Complete Multi-Term Pricing Table ({med === 'semaglutide' ? 'Semaglutide' : 'Tirzepatide'})</span>
         </h2>
 
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: '20px',
-            border: '1px solid #E5E7EB',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
+            borderRadius: '18px',
+            border: '1px solid #DCD9D0',
+            boxShadow: '0 4px 18px rgba(18, 17, 15, 0.04)',
             overflowX: 'auto'
           }}
         >
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left' }}>
             <thead>
-              <tr style={{ background: '#F9FAFB', borderBottom: '2px solid #E5E7EB' }}>
+              <tr style={{ background: '#F8F6F0', borderBottom: '2px solid #12110F' }}>
                 <th style={{ padding: '14px 16px', fontWeight: 800 }}>Brand</th>
                 <th style={{ padding: '14px 16px', fontWeight: 800 }}>Monthly</th>
                 <th style={{ padding: '14px 16px', fontWeight: 800 }}>3-Month</th>
@@ -382,14 +406,14 @@ export default function PricingComparisonPage({ onBackToWelcome, onLaunchFlow })
                 const d = b[med];
                 const fmt = (t) => (t ? `$${t.mo}/mo ($${t.total})` : '—');
                 return (
-                  <tr key={b.id} style={{ borderBottom: '1px solid #F3F4F6' }}>
+                  <tr key={b.id} style={{ borderBottom: '1px solid #ECEAE2', background: b.id === 'good-rx' ? '#FEFCE8' : 'transparent' }}>
                     <td style={{ padding: '14px 16px', fontWeight: 800, color: b.accent }}>{b.name}</td>
                     <td style={{ padding: '14px 16px' }}>{fmt(d.monthly)}</td>
                     <td style={{ padding: '14px 16px' }}>{fmt(d['3-month'])}</td>
                     <td style={{ padding: '14px 16px' }}>{fmt(d['6-month'])}</td>
                     <td style={{ padding: '14px 16px' }}>{fmt(d['12-month'])}</td>
-                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>{b.chargeTiming}</td>
-                    <td style={{ padding: '14px 16px', color: '#4B5563' }}>{b.bnpl}</td>
+                    <td style={{ padding: '14px 16px', color: '#4B4943' }}>{b.chargeTiming}</td>
+                    <td style={{ padding: '14px 16px', color: '#4B4943' }}>{b.bnpl}</td>
                   </tr>
                 );
               })}

@@ -1,0 +1,787 @@
+/* GoodRx Weight Loss Flow Styles */
+.grx-shell {
+  min-height: 100vh;
+  background: #f8f6f0;
+  color: #12110f;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.grx-shell.bg-white {
+  background: #ffffff;
+}
+
+/* Dev Navigation Bar */
+.grx-dev-bar {
+  background: #12110f;
+  color: #f8f6f0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-bottom: 1px solid #2b2924;
+  flex-wrap: wrap;
+}
+
+.grx-dev-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grx-dev-badge {
+  background: #f9e547;
+  color: #12110f;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.grx-dev-btn {
+  background: #26241f;
+  color: #f8f6f0;
+  border: 1px solid #3c3932;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease;
+}
+
+.grx-dev-btn:hover:not(:disabled) {
+  background: #35322b;
+}
+
+.grx-dev-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.grx-dev-btn.active {
+  background: #f9e547;
+  color: #12110f;
+  border-color: #f9e547;
+}
+
+.grx-dev-select {
+  background: #26241f;
+  color: #f8f6f0;
+  border: 1px solid #3c3932;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  max-width: 310px;
+  cursor: pointer;
+}
+
+/* Viewport Container */
+.grx-viewport-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: max-width 0.2s ease;
+}
+
+.grx-viewport-wrapper.mobile-frame {
+  max-width: 390px;
+  margin: 24px auto;
+  border: 1px solid #d8d5cc;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(18, 17, 15, 0.14);
+  min-height: 780px;
+  background: inherit;
+}
+
+/* Header */
+.grx-header {
+  width: 100%;
+  padding: 18px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grx-header-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+/* Main Column */
+.grx-main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grx-main.wide {
+  max-width: 920px;
+}
+
+.grx-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #12110f;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.grx-back-link:hover {
+  opacity: 0.7;
+}
+
+/* Typography */
+.grx-h1 {
+  font-size: 32px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #12110f;
+  margin: 0 0 12px;
+}
+
+.grx-h1.center {
+  text-align: center;
+}
+
+.grx-h2 {
+  font-size: 26px;
+  line-height: 1.24;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #12110f;
+  margin: 0 0 10px;
+}
+
+.grx-subtitle {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4b4943;
+  margin: 0 0 22px;
+}
+
+.grx-subtitle.center {
+  text-align: center;
+}
+
+.grx-step-kicker {
+  font-size: 13px;
+  color: #6b6860;
+  margin: 0 0 6px;
+}
+
+/* Pill Buttons */
+.grx-btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 9999px;
+  background: #12110f;
+  color: #ffffff;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.grx-btn-primary:hover:not(:disabled) {
+  background: #2b2924;
+}
+
+.grx-btn-primary:disabled {
+  background: #d8d6cf;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.grx-btn-blue {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 9999px;
+  background: #0c52a3;
+  color: #ffffff;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  transition: background 0.15s ease;
+}
+
+.grx-btn-blue:hover:not(:disabled) {
+  background: #093f7e;
+}
+
+.grx-btn-outline {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #12110f;
+  border: 1.5px solid #12110f;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  transition: background 0.15s ease;
+}
+
+.grx-btn-outline:hover {
+  background: #f5f3ed;
+}
+
+/* Option Cards (Radio & Checkbox) */
+.grx-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.grx-option-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d8d5cc;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #12110f;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.grx-option-card:hover {
+  border-color: #8f8c83;
+}
+
+.grx-option-card.selected {
+  border: 2px solid #12110f;
+  padding: 17px 19px;
+}
+
+.grx-checkbox-box {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 4px;
+  border: 1.5px solid #96938a;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.grx-checkbox-box.checked {
+  background: #12110f;
+  border-color: #12110f;
+  color: #ffffff;
+}
+
+.grx-radio-dot {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #96938a;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grx-radio-dot.checked {
+  border: 2px solid #12110f;
+}
+
+.grx-radio-dot.checked::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #12110f;
+}
+
+/* Inputs */
+.grx-field-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grx-field {
+  background: #ffffff;
+  border: 1px solid #c9c6bd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.grx-field:focus-within {
+  border-color: #12110f;
+  box-shadow: 0 0 0 1px #12110f;
+}
+
+.grx-field-label {
+  font-size: 12px;
+  color: #5c5a53;
+  font-weight: 500;
+}
+
+.grx-field-input,
+.grx-field-select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #12110f;
+  width: 100%;
+  padding: 2px 0;
+  font-family: inherit;
+}
+
+.grx-field-helper {
+  font-size: 13px;
+  color: #5c5a53;
+  margin: -4px 0 14px;
+}
+
+/* Timeline / Roadmap */
+.grx-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 32px;
+}
+
+.grx-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.grx-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.grx-timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 44px;
+  bottom: 4px;
+  border-left: 2px dotted #a6a39a;
+}
+
+.grx-timeline-circle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: #efede6;
+  color: #8f8c83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.grx-timeline-circle.active {
+  background: #f9e547;
+  color: #12110f;
+}
+
+.grx-timeline-circle.done {
+  background: #eae8e1;
+  color: #9b9890;
+}
+
+.grx-timeline-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #12110f;
+  margin: 4px 0 6px;
+}
+
+.grx-timeline-title.muted {
+  color: #8f8c83;
+  font-weight: 500;
+}
+
+.grx-time-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #12110f;
+  background: #ffffff;
+  border: 1px solid #d8d5cc;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* Treatment Preference Grid */
+.grx-med-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 12px 0 28px;
+}
+
+@media (max-width: 680px) {
+  .grx-med-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grx-med-card {
+  background: #ffffff;
+  border: 1px solid #dcd9d0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grx-med-card.featured {
+  border: 2px solid #12110f;
+}
+
+.grx-med-featured-banner {
+  background: #12110f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.grx-med-featured-arc {
+  background: #005b8e;
+  height: 76px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.grx-med-featured-arc::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: -10%;
+  right: -10%;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50% 50% 0 0;
+}
+
+.grx-med-featured-img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  transform: translateY(28px);
+}
+
+.grx-med-circle-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #005b8e;
+  margin: 24px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.grx-med-circle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.grx-med-body {
+  padding: 0 20px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.grx-med-badge {
+  background: #ebe0fe;
+  color: #3e286b;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.grx-med-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #12110f;
+  margin: 0 0 4px;
+}
+
+.grx-med-sub {
+  font-size: 13px;
+  color: #5c5a53;
+  margin: 0 0 12px;
+}
+
+.grx-med-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.grx-med-tag {
+  background: #f5f4ef;
+  color: #12110f;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grx-med-footer {
+  width: 100%;
+  border-top: 1px dotted #c9c6bd;
+  padding-top: 14px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.grx-med-price-col {
+  text-align: left;
+}
+
+.grx-med-as-low {
+  font-size: 12px;
+  color: #5c5a53;
+}
+
+.grx-med-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #12110f;
+}
+
+.grx-med-select-btn {
+  border-radius: 9999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid #12110f;
+  background: #ffffff;
+  color: #12110f;
+}
+
+.grx-med-select-btn.primary {
+  background: #12110f;
+  color: #ffffff;
+}
+
+/* Pharmacy Cards */
+.grx-pharmacy-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d8d5cc;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.grx-pharmacy-card:hover {
+  border-color: #8f8c83;
+}
+
+.grx-pharmacy-card.selected {
+  border: 2px solid #12110f;
+  padding: 13px 17px;
+}
+
+.grx-pharmacy-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.grx-pharmacy-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: contain;
+  border: 1px solid #eceae2;
+}
+
+/* Trust / Great Choice List */
+.grx-trust-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grx-trust-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background: #f9e547;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Upload Card */
+.grx-upload-card {
+  background: #ffffff;
+  border: 1px solid #dcd9d0;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.grx-upload-media {
+  background: #fbfaf7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eceae2;
+}
+
+.grx-upload-gif {
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+.grx-upload-tips {
+  padding: 18px 20px;
+}
+
+.grx-tip-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #12110f;
+  margin-top: 10px;
+}
+
+/* Checkout Summary Box */
+.grx-summary-box {
+  background: #ffffff;
+  border: 1px solid #dcd9d0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.grx-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 10px 0;
+}
+
+.grx-summary-row + .grx-summary-row {
+  border-top: 1px solid #eceae2;
+}
+
+.grx-legal-links {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4b4943;
+}
+
+.grx-legal-links a,
+.grx-link {
+  color: #0c52a3;
+  text-decoration: underline;
+  cursor: pointer;
+}
